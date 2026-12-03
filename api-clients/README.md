@@ -6,7 +6,7 @@ In the `lusid` folder there is a script, `generate-lusid-client.sh` that will us
 
 You should create a folder for each LUSID "client" that is needed. In each folder you should
 
-- create a `generate-client.sh` file that calls `lusid/generate-lusid-client.sh`, passing the associated service name and the Angular major version, to generate code.
+- create a `generate-client.sh` file that calls `lusid/generate-lusid-client.sh`, passing the associated service name and the Angular major version, to generate code. An optional third argument is the path of a generator config: a bash file that can set `generatorVersion` and `generatorOptions` (an array of extra `openapi-generator-cli generate` options) for that Angular version; without it the defaults in the script are used.
 - add any service specific code/scripts - DO NOT PUT THIS IN THE `generated` folder
 - create a `index.ts` file to export the required classes / types
 

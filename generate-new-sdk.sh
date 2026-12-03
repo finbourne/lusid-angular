@@ -77,7 +77,12 @@ echo "workspace: $workspace"
 if [ $generate = "true" ]; then
   pushd "$project_dir/src/lib"
   echo "generating files for service=${service}; ngVersion=${ngVersion}"
-  "$root/api-clients/lusid/generate-lusid-client.sh" $service $ngVersion
+  # a workspace can choose its own generator version / options; without a config the generator script's defaults apply
+  generator_config=$project_dir/generator-config.sh
+  if [ ! -f "$generator_config" ]; then
+    generator_config=""
+  fi
+  "$root/api-clients/lusid/generate-lusid-client.sh" $service $ngVersion "$generator_config"
   popd
 elif [ ! -f "$generated_dir/package.json" ]; then
   echo "--skip-generate supplied, but there is no generated client in $generated_dir" >&2
