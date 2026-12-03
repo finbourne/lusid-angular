@@ -32,7 +32,7 @@ This will, for the given Angular version:
 
 Options:
 
-- `--no-publish` - generate and build, but do not publish (useful for local testing)
+- `--no-publish` - generate and build, but do not publish (useful for local testing). Instead, `npm pack` creates a tarball in `angular<version>/dist`, which can be installed into an application with `npm install <path to the .tgz>`
 - `--skip-generate` - rebuild from the previously generated client instead of generating a new one
 - `--help` - show usage, including the Angular versions available
 

@@ -16,7 +16,7 @@ available_versions() {
 usage() {
   echo "Usage: $0 <angular-version> [--no-publish] [--skip-generate]"
   echo "  <angular-version>  the Angular major version to build for; one of: $(available_versions)"
-  echo "  --no-publish       generate and build the SDK, but do not publish it to npm"
+  echo "  --no-publish       generate and build the SDK, but create a local tarball (npm pack) instead of publishing it to npm"
   echo "  --skip-generate    build from the previously generated client instead of generating a new one"
   echo "  -h, --help         show this help"
 }
@@ -116,8 +116,11 @@ if [ $publish = "true" ]; then
   npm publish . --access public
   popd
 else
-  echo "--no-publish supplied: skipping npm publish"
+  echo "--no-publish supplied: skipping npm publish, creating a local tarball instead"
+  tarball=$(cd dist/$project_folder && npm pack --silent --pack-destination "$workspace/dist")
   echo "  the built package is in $workspace/dist/$project_folder"
+  echo "  the tarball is $workspace/dist/$tarball"
+  echo "  to use it in an application: npm install $workspace/dist/$tarball"
 fi
 
 popd
