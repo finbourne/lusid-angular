@@ -103,10 +103,19 @@ if [ -f "$package_overrides" ]; then
   echo "$merged" > "$package_json"
 fi
 
-# create the README that is shipped in the package from the shared template
+# create the README that is shipped in the package from the shared template; a workspace can add sections
+# of its own (package-readme-extra.md), which replace the template's {PACKAGE_README_EXTRA} line
 package_readme=$project_dir/README.md
+package_readme_extra=$project_dir/package-readme-extra.md
 echo "Creating $package_readme from package-readme-template.md"
-sed -e "s/{API_VERSION}/$openapi_version/g" -e "s/{NG_MAJOR_VERSION}/$ngVersion/g" "$root/package-readme-template.md" > "$package_readme"
+if [ -f "$package_readme_extra" ]; then
+  echo "  adding $package_readme_extra"
+  insert_extra=(-e "/^{PACKAGE_README_EXTRA}\$/r $package_readme_extra")
+else
+  insert_extra=()
+fi
+sed ${insert_extra[@]+"${insert_extra[@]}"} -e '/^{PACKAGE_README_EXTRA}$/d' "$root/package-readme-template.md" \
+  | sed -e "s/{API_VERSION}/$openapi_version/g" -e "s/{NG_MAJOR_VERSION}/$ngVersion/g" > "$package_readme"
 
 echo "removing old files"
 echo "  rm -rf $workspace/dist/$project_folder/ " && rm -rf "$workspace/dist/$project_folder/"

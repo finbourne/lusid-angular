@@ -10,7 +10,7 @@ Generates, builds and publishes the `@finbourne/lusid-sdk-angular<version>` pack
 |------|---------|
 | `generate-new-sdk.sh` | The single entry point: generates, builds and publishes the SDK for one Angular version |
 | `package-template.json` | Shared template for each published package's `package.json` |
-| `package-readme-template.md` | Shared template for the `README.md` shipped in each published package (what users of the SDK see on npm) |
+| `package-readme-template.md` | Shared template for the `README.md` shipped in each published package (what users of the SDK see on npm); a workspace can add its own sections with a `package-readme-extra.md` |
 | `LICENSE.md` | The MIT licence for this repository; also copied into each published package |
 | `api-clients/` | Shared scripts that generate client code from the LUSID swagger files (see its README) |
 | `angular<version>/` | One Angular CLI workspace per supported Angular major version (currently `angular18` and `angular22`) |
@@ -68,6 +68,7 @@ A newer generator produces different code (for example, new files, stricter meth
    - delete the generated sample component / service, spec, `README.md` and `package.json`
    - copy `src/public-api.ts`, `src/lib/index.ts` and `src/lib/.gitignore` from an existing workspace
    - if the default generator version does not support the new Angular version (or it needs different generator options), add a `generator-config.sh`; see [Generator version and options](#generator-version-and-options)
+   - if the SDK has features that the other versions do not, describe them in a `package-readme-extra.md`; its sections are added to the shipped `README.md`, before `## Notes`. See `angular22` for an example.
    - if the library builder needs extra `package.json` fields (the `@angular/build:library` builder needs an `exports` entry pointing at the entry file), add a `package-overrides.json`; it is merged over `package-template.json` when the package is built. See `angular22` for an example.
 
 3. Remove the files that are shared at the root of this repository (`.editorconfig`, `.gitignore`, `.vscode`, `README.md`) from the new workspace.

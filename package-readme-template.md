@@ -81,6 +81,7 @@ this.portfoliosService.getPortfolio({ scope, code }, 'response').subscribe((resp
 });
 ```
 
+{PACKAGE_README_EXTRA}
 ## Notes
 
 - Request and response models are exported as TypeScript interfaces, alongside a `<Operation>RequestParams` interface for each operation (for example `GetPortfolioRequestParams`).
