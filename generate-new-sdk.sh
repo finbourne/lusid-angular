@@ -110,17 +110,18 @@ pushd "$workspace"
 echo "Building library: npm ci && npm run build -- $project_name" && npm ci && npm run build -- $project_name
 echo "Copying LICENSE.md into dist/$project_folder" && cp "$root/LICENSE.md" dist/$project_folder/
 echo
+
+pushd dist/$project_folder
 if [ $publish = "true" ]; then
-  pushd dist/$project_folder
   echo "packaging and publishing the generated code"
   npm publish . --access public
-  popd
 else
   echo "--no-publish supplied: skipping npm publish, creating a local tarball instead"
-  tarball=$(cd dist/$project_folder && npm pack --silent --pack-destination "$workspace/dist")
+  tarball=$(npm pack --silent --pack-destination "$workspace/dist")
   echo "  the built package is in $workspace/dist/$project_folder"
   echo "  the tarball is $workspace/dist/$tarball"
   echo "  to use it in an application: npm install $workspace/dist/$tarball"
 fi
+popd
 
 popd
