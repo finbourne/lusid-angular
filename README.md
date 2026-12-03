@@ -11,6 +11,7 @@ Generates, builds and publishes the `@finbourne/lusid-sdk-angular<version>` pack
 | `generate-new-sdk.sh` | The single entry point: generates, builds and publishes the SDK for one Angular version |
 | `package-template.json` | Shared template for each published package's `package.json` |
 | `package-readme-template.md` | Shared template for the `README.md` shipped in each published package (what users of the SDK see on npm) |
+| `LICENSE.md` | The MIT licence for this repository; also copied into each published package |
 | `api-clients/` | Shared scripts that generate client code from the LUSID swagger files (see its README) |
 | `angular<version>/` | One Angular CLI workspace per supported Angular major version (currently `angular18` and `angular22`) |
 
@@ -26,7 +27,7 @@ This will, for the given Angular version:
 
 1. generate a client for the current LUSID API (from https://www.lusid.com/api) into `angular22/projects/finbourne/lusid-sdk-angular22/src/lib/.generated`
 2. create the library's `package.json` and `README.md` from `package-template.json` and `package-readme-template.md`, using the API version reported by the generator
-3. run `npm ci` and build the library into `angular22/dist/finbourne/lusid-sdk-angular22`
+3. run `npm ci`, build the library into `angular22/dist/finbourne/lusid-sdk-angular22` and copy `LICENSE.md` into it
 4. publish the package to npm
 
 Options:

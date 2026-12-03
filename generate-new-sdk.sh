@@ -108,6 +108,7 @@ echo "  rm -rf $workspace/dist/$project_folder/ " && rm -rf "$workspace/dist/$pr
 
 pushd "$workspace"
 echo "Building library: npm ci && npm run build -- $project_name" && npm ci && npm run build -- $project_name
+echo "Copying LICENSE.md into dist/$project_folder" && cp "$root/LICENSE.md" dist/$project_folder/
 echo
 if [ $publish = "true" ]; then
   pushd dist/$project_folder

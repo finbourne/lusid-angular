@@ -14,7 +14,7 @@
     "type": "git",
     "url": "https://github.com/finbourne/lusid-angular"
   },
-  "license": "SEE LICENSE.md",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/finbourne/lusid-angular/issues",
     "email": "lusid-sdk-angular{NG_MAJOR_VERSION}.issues@finbourne.com"
