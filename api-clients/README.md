@@ -36,7 +36,10 @@ cd configuration
 
 There are several ways to install and use the `openapi-generator-cli`, see https://openapi-generator.tech/docs/installation/
 
-The `lusid/generate-lusid-client.sh` allows the use of 2 ways, using **docker** or using the **openapi-generator-cli** npm package
+`lusid/generate-lusid-client.sh` can run it in three ways, chosen with the `GENERATOR_RUNNER` environment variable:
 
-- the **openapi-generator-cli** npm package required JAVA on the host machine to generate clients
-- the docker container has JAVA on it
+- `podman` (the default) - in the `openapitools/openapi-generator-cli` container, which has java in it
+- `image` - directly, for when the script is itself running inside that container image (a CI task, for example). The generator version is then whatever the image holds, so the script fails if it is not the version needed
+- `local` - with the **openapi-generator-cli** npm package, which needs java on the host machine
+
+The swagger file is read from www.lusid.com unless the `SWAGGER_LOCATION` environment variable gives another URL or the path of a local file.

@@ -33,10 +33,42 @@ This will, for the given Angular version:
 Options:
 
 - `--no-publish` - generate and build, but do not publish (useful for local testing). Instead, `npm pack` creates a tarball in `angular<version>/dist`, which can be installed into an application with `npm install <path to the .tgz>`
-- `--skip-generate` - rebuild from the previously generated client instead of generating a new one
+- `--dry-run` - generate and build, then run `npm publish --dry-run`, which lists what would be uploaded without uploading it
+- `--skip-generate` - build from the previously generated client instead of generating a new one
+- `--generate-only` - generate the client and stop; build it later with `--skip-generate`
+- `--swagger <url|file>` - generate from this swagger file rather than the one on www.lusid.com
+- `--generator-runner <podman|image|local>` - how to run `openapi-generator-cli` (see below); the default is `podman`
+- `--expect-version <version>` - fail unless the generated client is for this API version
 - `--help` - show usage, including the Angular versions available
 
-Generating a client needs `podman`, `jq` and `perl`.
+When publishing:
+
+- a version that is already on npm is not published again; the script reports that and succeeds
+- if the `NPM_TOKEN` environment variable is set, that npm access token is used; otherwise your own npm login is. The token is not written to disk or to the output
+
+Generating a client needs `perl` and a way to run the generator (`podman` by default). Building needs `node`, `npm` and `jq`.
+
+## Running in a CI pipeline
+
+The steps can run in different containers, which is what a pipeline needs: the generator image has java but not node, and the build image the reverse.
+
+1. Generate, in the `openapitools/openapi-generator-cli` image of the version that the Angular version needs:
+
+   ```bash
+   ./generate-new-sdk.sh 22 --generate-only --generator-runner image --swagger <swagger file> --expect-version <api version>
+   ```
+
+   `--generator-runner image` runs the generator that is in the image, and fails if it is not the version set for that Angular version (see the table below), so the image tag in the pipeline cannot drift from this repository unnoticed.
+
+2. Build and publish, in an image with `node`, `npm` and `jq`, with the npm access token in `NPM_TOKEN`:
+
+   ```bash
+   ./generate-new-sdk.sh 22 --skip-generate --expect-version <api version>
+   ```
+
+   Add `--dry-run` to do everything except the upload.
+
+Passing the same swagger file and API version to both steps (from a step that downloads the swagger file and decides whether there is anything to publish) guarantees that the version checked is the version built.
 
 ## Generator version and options
 

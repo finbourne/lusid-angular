@@ -12,7 +12,7 @@
   "homepage": "https://github.com/finbourne/lusid-angular/tree/master/angular{NG_MAJOR_VERSION}/projects/finbourne/lusid-sdk-angular{NG_MAJOR_VERSION}",
   "repository": {
     "type": "git",
-    "url": "https://github.com/finbourne/lusid-angular"
+    "url": "git+https://github.com/finbourne/lusid-angular.git"
   },
   "license": "MIT",
   "bugs": {
