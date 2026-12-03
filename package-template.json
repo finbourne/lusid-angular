@@ -1,0 +1,28 @@
+{
+  "name": "@finbourne/lusid-sdk-angular{NG_MAJOR_VERSION}",
+  "version": "{API_VERSION}",
+  "description": "An Angular ({NG_MAJOR_VERSION}) SDK for secure access to the LUSID&reg; by FINBOURNE web API",
+  "keywords": [
+    "LUSID",
+    "Finbourne",
+    "SDK",
+    "angular",
+    "angular{NG_MAJOR_VERSION}"
+  ],
+  "homepage": "https://github.com/finbourne/lusid-angular/tree/master/angular{NG_MAJOR_VERSION}/projects/finbourne/lusid-sdk-angular{NG_MAJOR_VERSION}",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/finbourne/lusid-angular"
+  },
+  "license": "SEE LICENSE.md",
+  "bugs": {
+    "url": "https://github.com/finbourne/lusid-angular/issues",
+    "email": "lusid-sdk-angular{NG_MAJOR_VERSION}.issues@finbourne.com"
+  },
+  "peerDependencies": {
+    "@angular/common": "^{NG_MAJOR_VERSION}.0.0",
+    "@angular/core": "^{NG_MAJOR_VERSION}.0.0",
+    "rxjs": "^7.4.0"
+  },
+  "sideEffects": false
+}
